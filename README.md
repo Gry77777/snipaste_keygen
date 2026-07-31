@@ -1,104 +1,103 @@
 # Snipaste 离线授权研究与一键流程
 
-> 原项目与主要研究成果来自 [@1226357697](https://github.com/1226357697) 的
+> 上游项目及主要逆向研究成果来自 [@1226357697](https://github.com/1226357697) 的
 > [1226357697/snipaste_keygen](https://github.com/1226357697/snipaste_keygen)。
-> 本仓库通过 GitHub 原生 Fork 保留父仓库关系、提交历史和作者信息；自动化流程、测试、构建入口及补充文档属于本 Fork 的增量改动。
+> 本仓库是 GitHub 原生 Fork：保留上游关系、提交历史和作者信息；下方标为
+> **Gry77777 增量** 的自动化流程、测试、构建入口及文档是本 Fork 新增内容。
 
-## 权利与署名
+## 本 Fork 相对上游新增了什么
 
-- 原项目作者：[@1226357697](https://github.com/1226357697)
-- 原项目地址：[1226357697/snipaste_keygen](https://github.com/1226357697/snipaste_keygen)
-- 方案参考：[Snipaste-2.10.8-x64 离线激活记录](https://www.cnblogs.com/DirWang/p/19258416)
-- 截至本次 Fork，父仓库未提供 `LICENSE` 文件。本 Fork 不擅自替原作者选择许可证，也不声称取得原代码的著作权。
-- Snipaste 名称、程序及相关权利归其权利人所有。详细说明见 [NOTICE.md](NOTICE.md)。
+上游主要提供手动替换、设备信息读取和授权数据生成方案。本 Fork 在其基础上补齐以下内容：
 
-## 当前状态
-
-本 Fork 为 Windows Snipaste v2.11.3 x64 本地样本补齐了可回滚的一键流程：
-
-1. 自动发现正在运行、启动项或显式指定的 Snipaste；
-2. 校验目标 SHA-256 和唯一补丁特征；
-3. 正常退出进程并建立带清单的原子备份；
-4. 幂等应用补丁，已处理文件不会重复写入；
-5. 读取本机设备信息，生成并自校验授权数据；
-6. 启动客户端并尝试操作离线授权窗口；
-7. 验证“专业版已激活”，UI 自动化不匹配时将授权码复制到剪贴板；
-8. 支持 dry-run、运行日志和一键回滚。
-
-### 支持矩阵
-
-| 目标 | 状态 | 行为 |
+| Gry77777 增量 | 实现位置 | 作用 |
 |---|---|---|
-| Snipaste 2.11.3 x64，已验证原始 SHA-256 | 支持 | 备份、补丁、生成授权数据并启动验证 |
-| Snipaste 2.11.3 x64，已验证补丁 SHA-256 | 支持 | 幂等跳过写入，继续生成和验证 |
-| Snipaste 2.8.4 x64，SHA-256 `9986ECE1…283DF4E70` | 不支持 | 安全停止，不改写文件 |
-| Microsoft Store/MSIX、x86、ARM64、其他版本或哈希 | 未适配 | 安全停止，不猜测补丁偏移 |
+| 一键工作流 | `one_click/L2_workflow.py` | 串联发现、校验、备份、处理、授权构造和结果验证 |
+| 自动发现目标 | `one_click/L1_target_discovery.py` | 检查运行进程、启动项、常见目录和显式路径 |
+| 严格版本保护 | `one_click/L1_binary_patch.py` | SHA-256 白名单、唯一特征和原始字节复验 |
+| 原子备份与回滚 | `one_click/L1_binary_patch.py` | 修改前备份、清单记录、原子替换及恢复 |
+| 幂等重复执行 | `one_click/L1_binary_patch.py` | 已处理文件不会重复写入或重复备份 |
+| 授权数据自校验 | `one_click/L1_license.py` | 写入 UI 前核对编码、签名和设备字段 |
+| 窗口自动化 | `one_click/L1_ui.py` | 尝试打开离线授权页、填写、提交及识别结果 |
+| 剪贴板回退 | `one_click/L1_ui.py` | UI 控件不匹配时复制授权码并明确提示人工提交 |
+| Windows 双击入口 | `一键启动.cmd`、`one_click_main.py` | 自动请求标准 UAC 并显示最终结果 |
+| 日志与诊断 | `one_click/L3_cli.py` | 保存完整步骤、错误原因和 `last-run.json` |
+| 单文件构建 | `构建单文件.ps1` | 使用隔离环境生成 PyInstaller 单文件 |
+| 自动化测试 | `tests/` | 覆盖处理、授权、UI、工作流、日志和回滚 |
+| 完整文档 | `docs/`、`NOTICE.md` | 使用、优化、验证、来源、权利和已知边界 |
 
-> 当前实机证据覆盖 2.11.3 x64 的补丁、幂等、回滚和“已经激活”识别。
-> 全新电脑的授权窗口可能进入剪贴板回退，此时仍需手动粘贴并提交一次。
+查看完整差异：[上游 `main` 与本 Fork `main` 对比](https://github.com/1226357697/snipaste_keygen/compare/main...Gry77777:main)
 
-## 快速使用
+## 下载 EXE
 
-### 方式一：源码双击
+- Release 页面：[Gry77777 增量版 v0.2.0](https://github.com/Gry77777/snipaste_keygen/releases/tag/v0.2.0-gry)
+- 直接下载：[Snipaste-OneClick-v0.2.0.exe](https://github.com/Gry77777/snipaste_keygen/releases/download/v0.2.0-gry/Snipaste-OneClick-v0.2.0.exe)
+- SHA-256：`4A01066CC773F57E275C3550605CEA38341EC052C2DF9B696F879E2CF9BAD337`
+- 文件大小：`18,776,489 bytes`（约 `17.91 MiB`）
 
-1. 安装 Windows x64 Python 3.11 或更高版本；
-2. 将仓库放在本地磁盘；
-3. 双击 `一键启动.cmd`；
-4. 首次运行会安装 `requirements.txt` 中的依赖；
-5. 在标准 Windows UAC 窗口中确认管理员启动；
-6. 等待最终的“成功”或“失败”消息。
-
-### 方式二：构建单文件
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\构建单文件.ps1
-```
-
-输出文件：
-
-```text
-dist\Snipaste一键流程.exe
-```
-
-构建后的 EXE 裸双击会显示最终结果消息框；失败前尚未解析到目标时，也会在 EXE 同目录或 `%LOCALAPPDATA%\SnipasteOneClick` 写入运行日志。
-
-### 显式指定目标
-
-自动发现失败时，可显式传入程序文件或所在目录：
+该 EXE 由本仓库源码通过 `构建单文件.ps1` 构建，当前没有商业代码签名。Windows
+SmartScreen 或安全软件可能显示未知发布者提示；运行前可在 PowerShell 核对：
 
 ```powershell
-python one_click_main.py --target "D:\snipaste\Snipaste.exe"
+Get-FileHash .\Snipaste-OneClick-v0.2.0.exe -Algorithm SHA256
 ```
 
-常用命令：
+## 适用范围
+
+| 目标 | 状态 | 程序行为 |
+|---|---|---|
+| Snipaste 2.11.3 Windows x64，已验证原始 SHA-256 | 支持 | 备份、处理、生成授权数据并启动验证 |
+| Snipaste 2.11.3 Windows x64，已验证处理后 SHA-256 | 支持 | 幂等跳过写入，继续生成和验证 |
+| Snipaste 2.8.4 x64，SHA-256 `9986ECE1…283DF4E70` | 不支持 | 停止并报告，不改写文件 |
+| Store/MSIX、x86、ARM64、其他版本或哈希 | 未适配 | 停止并报告，不猜测偏移 |
+
+工具不会下载或安装 Snipaste。使用前应已有桌面版 `Snipaste.exe`，并关闭正在进行的截图、
+贴图编辑或其他未保存操作。
+
+## EXE 详细使用方法
+
+### 1. 下载并放到本地
+
+1. 从上方 Release 下载 `Snipaste-OneClick-v0.2.0.exe`；
+2. 将文件放到普通本地目录，不要直接在压缩包预览器中运行；
+3. 使用上方命令核对 SHA-256。
+
+### 2. 直接双击
+
+1. 双击 EXE；
+2. 在 Windows UAC 窗口确认管理员启动；
+3. 程序自动发现目标并计算 SHA-256；
+4. 目标受支持时，程序先建立备份，再执行后续流程；
+5. 等待“成功”“失败”或“授权码已复制到剪贴板”的结果框。
+
+目标发现失败时，在 EXE 所在目录打开 PowerShell，显式指定程序：
 
 ```powershell
-# 只检查，不修改文件
-python one_click_main.py --dry-run --target "D:\snipaste\Snipaste.exe"
-
-# 恢复最近一次备份
-python one_click_main.py --rollback --target "D:\snipaste\Snipaste.exe"
-
-# 不操作授权窗口，仅复制授权码
-python one_click_main.py --no-ui --target "D:\snipaste\Snipaste.exe"
-
-# 自定义授权显示名称
-python one_click_main.py --name "LOCAL_USER" --target "D:\snipaste\Snipaste.exe"
+.\Snipaste-OneClick-v0.2.0.exe --target "D:\snipaste\Snipaste.exe"
 ```
 
-## 成功判定
+### 3. 剪贴板回退
 
-只有同时满足以下条件才算完整成功：
+如果结果提示“自动填写未完成，授权码已复制到剪贴板”：
 
-1. 控制台或消息框显示 `成功`；
+1. 打开 Snipaste 托盘菜单中的“解锁/购买专业版”；
+2. 进入离线授权输入页面；
+3. 在授权码输入框按 `Ctrl+V`；
+4. 点击提交，随后按下一节复验。
+
+这表示备份、目标处理和授权数据构造已经完成，但当前界面控件没有完成自动提交，
+不代表完整激活已经验证成功。
+
+### 4. 验证结果
+
+完整成功需同时满足：
+
+1. 工具显示成功；
 2. Snipaste“关于”页面显示 `PRO` 或“专业版已激活”；
-3. 退出并重新启动 Snipaste 后状态仍然保留。
+3. 完全退出并重新启动 Snipaste 后状态仍保留。
 
-出现“授权码已复制到剪贴板”表示补丁和授权构造已完成，但 UI 自动提交未完成；在离线授权输入框按 `Ctrl+V` 并提交后，再按上述三项复验。
+## 日志、备份与回滚
 
-## 备份、日志与回滚
-
-目标程序旁会创建：
+目标目录旁会创建：
 
 ```text
 .snipaste-one-click\
@@ -109,11 +108,30 @@ python one_click_main.py --name "LOCAL_USER" --target "D:\snipaste\Snipaste.exe"
 └─ last-run.json
 ```
 
-- `manifest.json` 记录原始/补丁哈希、偏移和备份位置；
-- `last-run.json` 记录步骤、结果和失败原因；
-- 回滚仅使用本工具建立且通过哈希验证的备份。
+回滚最近一次经过哈希验证的备份：
 
-## 验证
+```powershell
+.\Snipaste-OneClick-v0.2.0.exe --rollback --target "D:\snipaste\Snipaste.exe"
+```
+
+发现目标之前发生错误时，日志会写入 EXE 同目录或：
+
+```text
+%LOCALAPPDATA%\SnipasteOneClick\.snipaste-one-click\last-run.json
+```
+
+## 从源码运行和构建
+
+```powershell
+python -m pip install -r requirements.txt
+python one_click_main.py --dry-run --target "D:\snipaste\Snipaste.exe"
+python one_click_main.py --target "D:\snipaste\Snipaste.exe"
+powershell -ExecutionPolicy Bypass -File .\构建单文件.ps1
+```
+
+源码双击入口为 `一键启动.cmd`，回滚入口为 `一键回滚.cmd`。
+
+## 验证状态
 
 ```powershell
 python -m unittest discover -s tests -v
@@ -121,48 +139,31 @@ python -m compileall -q one_click keygen tests one_click_main.py
 ruff check one_click tests one_click_main.py
 ```
 
-已覆盖：
+当前自动化测试为 16 项，并完成了已知样本的处理、重复执行、回滚三轮验证。第二台全新
+2.11.3 x64 电脑已验证到授权数据构造阶段；未激活窗口仍可能进入剪贴板回退。
 
-- 已知原始、已处理和未知目标状态；
-- 原子备份、幂等处理和回滚；
-- 授权数据编码、校验与设备字段；
-- UI 控件选择、已激活识别及剪贴板回退；
-- 目标发现前失败仍写入日志；
-- 三轮补丁/重复执行/回滚哈希复验。
+## 来源、权利与边界
 
-## 文档
+- 上游作者：[@1226357697](https://github.com/1226357697)
+- 上游仓库：[1226357697/snipaste_keygen](https://github.com/1226357697/snipaste_keygen)
+- 本 Fork 不把上游内容声明为自己的原创，也不替上游作者选择许可证；
+- Snipaste 名称、程序、专业版功能及相关权利归其权利人所有；
+- 本仓库与 Snipaste 官方不存在隶属、赞助或认可关系；
+- 详细说明见 [NOTICE.md](NOTICE.md)。
 
-- [详细使用说明](docs/使用说明.md)
-- [优化与验证说明](docs/优化说明.md)
+## 更多文档
+
+- [EXE 与源码详细使用说明](docs/使用说明.md)
+- [故障排查与回滚](docs/故障排查与回滚.md)
+- [本 Fork 优化和验证说明](docs/优化说明.md)
 - [一键流程 PRD](docs/prd/Snipaste一键流程-PRD.md)
+- [v0.2.0 发布 PRD](docs/prd/Snipaste一键流程-v0.2发布-PRD.md)
 - [实现跟踪记录](docs/incident/INC-20260731-Snipaste一键流程-跟踪记录.md)
-- [权利、来源与第三方说明](NOTICE.md)
-
-## 原始手动入口
-
-原项目的独立生成入口仍保留：
-
-```powershell
-pip install -r requirements.txt
-python keygen\main.py
-python keygen\main.py -n LOCAL_USER -d LICENSE_BLOB
-```
-
-## TODO
-
-- [x] 自动发现、备份并幂等处理 Snipaste 程序
-- [x] 自动生成授权数据、衔接离线授权窗口并验证状态
-- [x] 提供 dry-run、运行清单和一键回滚
-- [x] 裸双击显示结果，早期失败也保留日志
-- [ ] 在第二台全新 2.11.3 x64 电脑上完成零手工 UI 提交验收
-- [ ] 为其他版本建立独立的哈希与补丁配置；禁止复用未知偏移
 
 ## 效果图
 
 ![效果图](./assets/效果图.png)
 
 ## 补丁图
-
-仅修改目标校验函数中的一个返回值：
 
 ![补丁图](./assets/补丁图.png)
