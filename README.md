@@ -3,13 +3,13 @@
 > 上游项目及主要逆向研究成果来自 [@1226357697](https://github.com/1226357697) 的
 > [1226357697/snipaste_keygen](https://github.com/1226357697/snipaste_keygen)。
 > 本仓库是 GitHub 原生 Fork：保留上游关系、提交历史和作者信息；下方标为
-> **Gry77777 增量** 的自动化流程、测试、构建入口及文档是本 Fork 新增内容。
+> **本 Fork 新增** 的自动化流程、测试、构建入口及文档是相对上游的增量内容。
 
 ## 本 Fork 相对上游新增了什么
 
 上游主要提供手动替换、设备信息读取和授权数据生成方案。本 Fork 在其基础上补齐以下内容：
 
-| Gry77777 增量 | 实现位置 | 作用 |
+| 本 Fork 新增 | 实现位置 | 作用 |
 |---|---|---|
 | 一键工作流 | `one_click/L2_workflow.py` | 串联发现、校验、备份、处理、授权构造和结果验证 |
 | 自动发现目标 | `one_click/L1_target_discovery.py` | 检查运行进程、启动项、常见目录和显式路径 |
@@ -25,12 +25,12 @@
 | 自动化测试 | `tests/` | 覆盖处理、授权、UI、工作流、日志和回滚 |
 | 完整文档 | `docs/`、`NOTICE.md` | 使用、优化、验证、来源、权利和已知边界 |
 
-查看完整差异：[上游 `main` 与本 Fork `main` 对比](https://github.com/1226357697/snipaste_keygen/compare/main...Gry77777:main)
+原始研究内容与新增实现通过 Git 提交历史和 GitHub Fork 关系区分。
 
 ## 下载 EXE
 
-- Release 页面：[Gry77777 增量版 v0.2.0](https://github.com/Gry77777/snipaste_keygen/releases/tag/v0.2.0-gry)
-- 直接下载：[Snipaste-OneClick-v0.2.0.exe](https://github.com/Gry77777/snipaste_keygen/releases/download/v0.2.0-gry/Snipaste-OneClick-v0.2.0.exe)
+- Release 页面：[Snipaste 一键流程 v0.2.0](../../releases/tag/v0.2.0)
+- 直接下载：[Snipaste-OneClick-v0.2.0.exe](../../releases/download/v0.2.0/Snipaste-OneClick-v0.2.0.exe)
 - SHA-256：`4A01066CC773F57E275C3550605CEA38341EC052C2DF9B696F879E2CF9BAD337`
 - 文件大小：`18,776,489 bytes`（约 `17.91 MiB`）
 
