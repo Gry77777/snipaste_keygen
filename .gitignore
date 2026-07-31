@@ -1,2 +1,12 @@
 /client/target
 __pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv*/
+build/
+build-test/
+dist/
+dist-test/
+*.spec
+*.log
+.snipaste-one-click/

@@ -5,7 +5,10 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ed25519
 from cryptography.exceptions import InvalidSignature
 import os
-from device_id import *
+try:
+    from .device_id import *
+except ImportError:
+    from device_id import *
 import argparse
 
 class Ed25519Helper:
@@ -496,4 +499,3 @@ if __name__ == "__main__":
     # gen_k()
     # test()
     pass
-
